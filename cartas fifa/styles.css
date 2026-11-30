@@ -1,0 +1,558 @@
+
+/* =========================================
+   PROYECTO: ULTIMATE FOOTBALL CARDS
+   MINIPROYECTO 2 - GALERIA D'IMATGES
+   ========================================= */
+
+
+/* 1. VARIABLES DE COLORES */
+
+:root {
+    --fondo: #071321;
+    --fondo-secundario: #10263b;
+    --azul: #087cbd;
+    --azul-claro: #49d9ed;
+    --dorado: #f3d77b;
+    --blanco: #ffffff;
+    --gris: #c4d2df;
+    --borde: #56d8e8;
+}
+
+
+/* 2. ESTILOS GENERALES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* 3. CABECERA Y MENÚ */
+
+header {
+    background: #0b1c2d;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--azul-claro);
+}
+
+.logo {
+    color: var(--dorado);
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--blanco);
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--azul-claro);
+}
+
+
+/* 4. PORTADA PRINCIPAL */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #102d4b, #075b85, #10263b);
+    border-bottom: 2px solid var(--azul-claro);
+}
+
+.edition {
+    color: var(--dorado);
+    font-weight: bold;
+    letter-spacing: 5px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    color: var(--blanco);
+    font-size: 42px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #49d9ed;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--gris);
+}
+
+
+/* 5. GALERÍA DE CARTAS */
+
+.galeria {
+    padding: 50px 25px;
+    text-align: center;
+}
+
+.galeria h2 {
+    color: var(--dorado);
+    font-size: 30px;
+    margin-bottom: 35px;
+    letter-spacing: 3px;
+}
+
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+
+/* 6. CARTAS ESTILO FIFA */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    min-height: 390px;
+    margin: auto;
+    padding: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #e7faff,
+        #66c7df 35%,
+        #1475a6 70%,
+        #12395b
+    );
+
+    color: #09263b;
+    border: 3px solid var(--dorado);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 10px rgba(73, 217, 237, 0.5),
+        0 0 25px rgba(73, 217, 237, 0.2);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+
+    box-shadow:
+        0 0 15px var(--azul-claro),
+        0 0 35px var(--azul);
+}
+
+.card a {
+    display: block;
+    color: inherit;
+}
+
+
+/* 7. PARTE SUPERIOR DE LA CARTA */
+
+.card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+}
+
+.rating {
+    font-size: 42px;
+    font-weight: bold;
+    line-height: 1;
+    color: #07314c;
+}
+
+.position {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+
+.flag {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+
+/* 8. FOTOGRAFÍA DEL JUGADOR */
+
+.player-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    margin: 5px auto 10px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+
+/* 9. NOMBRE DEL JUGADOR */
+
+.player-name {
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #062943;
+    margin: 8px 0;
+}
+
+.card-line {
+    width: 90%;
+    height: 2px;
+    background: var(--dorado);
+    margin: 8px auto;
+}
+
+
+/* 10. ESTADÍSTICAS */
+
+.stats {
+    text-align: center;
+    padding: 5px;
+}
+
+.stats p {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #082d48;
+    margin: 5px 0;
+}
+
+.stats b {
+    color: #031c30;
+    font-size: 16px;
+}
+
+
+/* 11. PÁGINAS DE INFORMACIÓN */
+
+.texto-pagina {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--fondo-secundario);
+    border: 1px solid var(--azul-claro);
+    border-radius: 12px;
+}
+
+.texto-pagina h2 {
+    color: var(--dorado);
+    font-size: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.texto-pagina h3 {
+    color: var(--azul-claro);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.texto-pagina p {
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+.referencias-lista {
+    padding-left: 25px;
+}
+
+.referencias-lista li {
+    margin-bottom: 12px;
+}
+
+.referencias-lista a {
+    color: var(--azul-claro);
+}
+
+.referencias-lista a:hover {
+    color: var(--dorado);
+}
+
+
+/* 12. PÁGINAS DE DETALLE */
+
+.detalle {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--fondo-secundario);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+}
+
+.detalle h2 {
+    color: var(--dorado);
+    text-align: center;
+    font-size: 35px;
+    margin: 20px 0 30px;
+}
+
+.volver {
+    display: inline-block;
+    color: var(--azul-claro);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.volver:hover {
+    color: var(--dorado);
+}
+
+.detalle-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.detalle-carta {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.informacion {
+    flex: 1;
+    min-width: 250px;
+}
+
+.informacion h3 {
+    color: var(--azul-claro);
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.informacion p {
+    color: var(--gris);
+    margin-bottom: 12px;
+}
+
+.informacion b {
+    color: var(--dorado);
+}
+
+.credito {
+    color: var(--gris);
+    font-size: 12px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.credito a {
+    color: var(--azul-claro);
+}
+
+
+/* 13. PIE DE PÁGINA */
+
+footer {
+    background: #0b1c2d;
+    border-top: 2px solid var(--azul-claro);
+    padding: 25px;
+    margin-top: 50px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 13px;
+}
+
+
+/* 14. EFECTOS DE LOS ENLACES */
+
+a:focus {
+    outline: 2px solid var(--dorado);
+    outline-offset: 4px;
+}
+
+
+/* 15. TABLETS */
+
+@media (max-width: 850px) {
+
+    .grid-galeria {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .detalle {
+        margin: 25px 15px;
+    }
+
+}
+
+
+/* 16. MÓVILES */
+
+@media (max-width: 550px) {
+
+    header {
+        padding: 15px 10px;
+    }
+
+    .logo {
+        font-size: 21px;
+        letter-spacing: 1px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .edition {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .galeria {
+        padding: 30px 12px;
+    }
+
+    .galeria h2 {
+        font-size: 24px;
+    }
+
+    .grid-galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .card {
+        min-height: 330px;
+        padding: 9px;
+        border-radius: 12px;
+    }
+
+    .rating {
+        font-size: 32px;
+    }
+
+    .position {
+        font-size: 14px;
+    }
+
+    .flag {
+        font-size: 19px;
+    }
+
+    .player-photo {
+        height: 135px;
+    }
+
+    .player-name {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .stats p {
+        font-size: 10px;
+    }
+
+    .stats b {
+        font-size: 12px;
+    }
+
+    .texto-pagina {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .detalle {
+        padding: 18px;
+        margin: 20px 10px;
+    }
+
+    .detalle h2 {
+        font-size: 27px;
+    }
+
+    .detalle-carta {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .informacion {
+        width: 100%;
+    }
+
+}
+
+
+/* 17. MÓVILES PEQUEÑOS */
+
+@media (max-width: 350px) {
+
+    .grid-galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        max-width: 260px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
