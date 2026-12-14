@@ -152,7 +152,7 @@ nav a:hover {
 
     background: linear-gradient(
         145deg,
-        #e7faff,
+        #000000,
         #66c7df 35%,
         #1475a6 70%,
         #12395b
@@ -556,3 +556,4 @@ a:focus {
     }
 
 }
+
